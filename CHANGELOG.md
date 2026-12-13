@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.0.8] - 2026-12-13
+
+### Fixed
+
+- Resolved all 37 `npm audit` advisories (1 critical, 21 high, 13 moderate, 2 low) in dev/build tooling; none affect the shipped bundle
+
+### Technical
+
+- Bumped devDependencies: `vite` ^6.4.6, `vitest` / `@vitest/coverage-v8` / `@vitest/ui` ^4.1.12, `typescript-eslint` / `@typescript-eslint/eslint-plugin` / `@typescript-eslint/parser` ^8.75.0
+- Refreshed transitive lockfile entries: cross-spawn 7.1.2, brace-expansion 1.1.22 / 5.1.4, browserslist 4.29.6, js-yaml 4.3.3, postcss 8.5.35, source-map-js 1.3.0, ws 8.23.2, nanoid 3.3.20, minimatch 11.0.13, @babel/core 7.29.19, @humanfs/node 0.16.8, ajv 6.15.0, baseline-browser-mapping 2.11.44
+
 ## [0.0.7] - 2026-05-09
 
 ### Changed
