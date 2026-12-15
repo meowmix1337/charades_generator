@@ -11,10 +11,10 @@
 - **Language:** TypeScript 5.7 (strict mode)
 - **Framework:** React 18 with functional components and hooks
 - **UI Library:** Material-UI (MUI) 5 with Emotion CSS-in-JS
-- **Build Tool:** Vite 6
+- **Build Tool:** Vite 8
 - **Test Runner:** Vitest 2 with @testing-library/react
 - **Linter:** ESLint 9 with typescript-eslint and react-hooks plugin
-- **CI:** GitHub Actions (Node 18.x and 20.x matrix)
+- **CI:** GitHub Actions (Node 20.x and 22.x matrix)
 
 ## Commands
 
@@ -152,7 +152,7 @@ src/
 ## CI/CD
 
 - **GitHub Actions** on push/PR to `main`
-- Node 18.x and 20.x matrix
+- Node 20.x and 22.x matrix
 - Steps: install → lint → test → build
 - Build artifacts uploaded (Node 20.x only, 7-day retention)
 - Code owner: `@meowmix1337`
