@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.0.9] - 2026-12-15
+
+### Technical
+
+- Upgraded build tooling: `vite` ^6.4.6 -> ^8.0.16 (resolves 8.4.4) and `@vitejs/plugin-react` ^4.3.4 -> ^6.0.2 (resolves 6.3.1); no config changes needed
+- CI test matrix now runs Node 20.x and 22.x (Vite 8 requires Node ^20.19.0 || >=22.12.0; Node 18 is end-of-life)
+
 ## [0.0.8] - 2026-12-13
 
 ### Fixed
