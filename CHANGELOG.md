@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.0.10] - 2026-12-16
+
+### Fixed
+
+- Resolved `npm audit` advisory GHSA-rfgr-cjwv-66j6 / CVE-2026-137201 (semver ReDoS in range parsing, moderate) in dev/build tooling; does not affect the shipped bundle
+
+### Technical
+
+- Refreshed transitive lockfile entry: semver 7.7.3 -> 7.8.6
+
 ## [0.0.9] - 2026-12-15
 
 ### Technical
