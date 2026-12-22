@@ -11,11 +11,13 @@ describe('Word Database', () => {
       expect(categories).toContain('Objects');
       expect(categories).toContain('Famous People');
       expect(categories).toContain('Places');
+      expect(categories).toContain('Thanksgiving');
+      expect(categories).toContain('December Holidays');
     });
 
-    it('should return exactly 6 categories', () => {
+    it('should return exactly 8 categories', () => {
       const categories = getCategories();
-      expect(categories).toHaveLength(6);
+      expect(categories).toHaveLength(8);
     });
   });
 

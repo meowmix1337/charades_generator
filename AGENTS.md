@@ -67,7 +67,7 @@ App.tsx                              # Root: ThemeContext → MUI ThemeProvider 
 
 ### Data
 
-- **`src/data/wordDatabase.ts`** — ~1,300 words across 6 categories (Movies, Actions, Animals, Objects, Famous People, Places) and 3 difficulty levels
+- **`src/data/wordDatabase.ts`** — ~2,900 words across 8 categories (Movies, Actions, Animals, Objects, Famous People, Places, Thanksgiving, December Holidays) and 3 difficulty levels
 - **IMPORTANT:** When modifying `src/data/wordDatabase.ts`, always update `src/data/AGENTS.md` to reflect the changes (e.g., updated word counts, new/removed categories, changed line ranges).
 
 ### localStorage Keys

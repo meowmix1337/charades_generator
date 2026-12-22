@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.0] - 2026-12-22
+
+### Added
+
+- `Thanksgiving` word category: food, family, football, travel, and history
+- `December Holidays` word category: Christmas, Hanukkah, Kwanzaa, Las Posadas, Saint Lucia Day, winter solstice, New Year's Eve, and others
+
 ## [0.0.10] - 2026-12-16
 
 ### Fixed

@@ -12,16 +12,18 @@ This directory contains the static word database used by the charades game. It i
 
 The database is organized as a nested object: **category → difficulty → string array**.
 
-### Categories (6)
+### Categories (8)
 
 | Category | Line Range |
 |----------|------------|
 | Movies | 4–725 |
-| Actions | 726–1177 |
-| Animals | 1178–1514 |
-| Objects | 1515–2127 |
-| Famous People | 2128–2441 |
-| Places | 2442–2613 |
+| Actions | 726–1203 |
+| Animals | 1204–1540 |
+| Objects | 1541–2153 |
+| Famous People | 2154–2467 |
+| Places | 2468–2639 |
+| Thanksgiving | 2640–2819 |
+| December Holidays | 2820–3009 |
 
 ### Difficulty Levels (3)
 
@@ -33,7 +35,7 @@ Each category contains three difficulty tiers: `easy`, `medium`, `hard`. Difficu
 
 ### Total Word Count
 
-~1,300+ unique words across all categories and difficulties.
+~2,900 words across all categories and difficulties.
 
 ## Exported Functions
 
@@ -56,6 +58,9 @@ Each category contains three difficulty tiers: `easy`, `medium`, `hard`. Difficu
 1. Add a new key to the `wordDatabase` object in `wordDatabase.ts` with `easy`, `medium`, and `hard` arrays.
 2. The `WordDatabase` type in `src/types/game.types.ts` uses an index signature (`[category: string]`), so no type changes are needed.
 3. The new category will automatically appear in `getCategories()` and be available in the game setup UI.
+4. Add its marker color to `CATEGORY_COLORS` in `src/components/GamePlay/ActiveRound.tsx`.
+
+`Thanksgiving` and `December Holidays` are also referenced by name in `src/theme/gameThemes.ts`; renaming either requires updating that file.
 
 ## Consumers
 
