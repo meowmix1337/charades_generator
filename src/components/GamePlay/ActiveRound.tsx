@@ -28,6 +28,9 @@ const CATEGORY_COLORS: Record<string, string> = {
   Objects: '#1F3DFF',
   'Famous People': '#FF7A1A',
   Places: '#00C2A8',
+  'Food & Drink': '#F28C28',
+  Characters: '#9BD7FF',
+  Traditions: '#C9A6FF',
 };
 
 export function ActiveRound() {
@@ -160,12 +163,12 @@ export function ActiveRound() {
                     fontSize: 20,
                     letterSpacing: '-0.02em',
                     mb: 0.5,
-                    color: 'var(--ink)',
+                    color: 'var(--on-bright)',
                   }}
                 >
                   ⚠ GET READY
                 </Typography>
-                <Typography sx={{ fontSize: 14, lineHeight: 1.5, color: 'var(--ink)' }}>
+                <Typography sx={{ fontSize: 14, lineHeight: 1.5, color: 'var(--on-bright)' }}>
                   {isLastTeam ? (
                     <>
                       Round <strong>{state.currentRound + 1}</strong> is about to begin.{' '}
@@ -275,7 +278,7 @@ export function ActiveRound() {
               padding: '20px 24px',
               textAlign: 'center',
               backgroundColor: isWarning ? 'var(--magenta)' : 'background.paper',
-              color: isWarning ? 'var(--paper)' : 'text.primary',
+              color: isWarning ? 'var(--on-deep)' : 'text.primary',
             }}
           >
             <Typography
@@ -314,7 +317,7 @@ export function ActiveRound() {
             display: 'grid',
             placeItems: 'center',
             backgroundColor: 'var(--cobalt)',
-            color: 'var(--paper)',
+            color: 'var(--on-deep)',
             borderColor: 'var(--ink)',
             boxShadow: '6px 6px 0 var(--ink)',
           }}
@@ -325,7 +328,7 @@ export function ActiveRound() {
                 width: 10,
                 height: 10,
                 backgroundColor: catColor,
-                border: '2px solid var(--paper)',
+                border: '2px solid var(--on-deep)',
               }}
             />
             <Typography
@@ -455,6 +458,7 @@ function ScoreRow({ name, score, active, winner, stack }: ScoreRowProps) {
           : active
             ? 'var(--yellow)'
             : 'background.paper',
+        color: winner || active ? 'var(--on-bright)' : 'var(--ink)',
       }}
     >
       <Typography
@@ -462,7 +466,6 @@ function ScoreRow({ name, score, active, winner, stack }: ScoreRowProps) {
           fontFamily: '"Space Grotesk", sans-serif',
           fontWeight: 500,
           fontSize: 16,
-          color: 'var(--ink)',
         }}
       >
         {name}
@@ -480,7 +483,6 @@ function ScoreRow({ name, score, active, winner, stack }: ScoreRowProps) {
           fontFamily: '"JetBrains Mono", monospace',
           fontWeight: 700,
           fontSize: 20,
-          color: 'var(--ink)',
         }}
       >
         {score}

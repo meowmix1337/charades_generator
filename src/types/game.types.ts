@@ -1,3 +1,5 @@
+import type { GameThemeId } from '../theme/gameThemes';
+
 export type GameStatus = 'setup' | 'countdown' | 'playing' | 'paused' | 'round-end' | 'game-over';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
@@ -9,6 +11,8 @@ export interface Team {
 }
 
 export interface GameSettings {
+  /** Theme whose word set `category` belongs to; absent in games saved before themes existed. */
+  themeId?: GameThemeId;
   category: string;
   difficulty: Difficulty;
   timerDuration: number; // in seconds

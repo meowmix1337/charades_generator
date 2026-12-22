@@ -27,6 +27,10 @@
   --gold:          #FFB800;
   --gold-deep:     #D69900;
 
+  /* Text on accents; does not flip in dark mode */
+  --on-bright:     #0A0A0B;
+  --on-deep:       #FAFAF5;
+
   /* Category */
   --cat-movies:        #FF2E63;
   --cat-actions:       #C6FF3D;
@@ -34,6 +38,9 @@
   --cat-objects:       #1F3DFF;
   --cat-famous-people: #FF7A1A;
   --cat-places:        #00C2A8;
+  --cat-food-drink:    #F28C28;
+  --cat-characters:    #9BD7FF;
+  --cat-traditions:    #C9A6FF;
 
   /* Semantic foregrounds */
   --fg-1:          var(--ink);

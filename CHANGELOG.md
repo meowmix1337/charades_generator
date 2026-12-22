@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.0] - 2026-12-22
+
+### Added
+
+- Theme picker on the setup screen: Classic, Thanksgiving, and December Holidays. A theme changes the accent colors on every screen and replaces the category list. The choice is saved across sessions
+- Themed categories for both holiday themes: Movies, Actions, Food & Drink, Characters, Objects, Traditions, and an `All` mix. December covers Christmas, Hanukkah, Kwanzaa, Las Posadas, Saint Lucia Day, winter solstice, New Year's Eve, and others
+
+### Fixed
+
+- Dark mode: text on colored surfaces (word card, countdown, difficulty toggle, warning timer, active and winning score rows, Get Ready callout) no longer inverts with the page background
+- Once every word in a category has been played in the last 7 days, words no longer repeat within a game until all of them have come up
+
+### Technical
+
+- `src/theme/gameThemes.ts` defines each theme's label, default category, and accents; `src/data/holidayWords.ts` holds the holiday words; `ThemeContext` exposes `gameTheme` and `setGameTheme`
+
 ## [0.0.11] - 2026-12-22
 
 ### Fixed

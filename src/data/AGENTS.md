@@ -6,22 +6,44 @@ This directory contains the static word database used by the charades game. It i
 
 ## Files
 
-- **`wordDatabase.ts`** — The complete word database, exported as a typed `WordDatabase` object (defined in `src/types/game.types.ts`).
+- **`wordDatabase.ts`** — Classic words, the per-theme lookup (`themeWords`), and the accessor functions.
+- **`holidayWords.ts`** — Thanksgiving and December words.
+
+Word sets use the `WordDatabase` type from `src/types/game.types.ts`.
 
 ## Word Database Structure
 
 The database is organized as a nested object: **category → difficulty → string array**.
 
-### Categories (6)
+### Classic categories (6) — `wordDatabase.ts`
 
 | Category | Line Range |
 |----------|------------|
-| Movies | 4–725 |
-| Actions | 726–1177 |
-| Animals | 1178–1514 |
-| Objects | 1515–2127 |
-| Famous People | 2128–2441 |
-| Places | 2442–2613 |
+| Movies | 6–727 |
+| Actions | 728–1205 |
+| Animals | 1206–1542 |
+| Objects | 1543–2155 |
+| Famous People | 2156–2469 |
+| Places | 2470–2641 |
+
+### Holiday categories (6 per theme) — `holidayWords.ts`
+
+| Theme | Category | Line Range |
+|-------|----------|------------|
+| thanksgiving | Movies | 4–49 |
+| thanksgiving | Actions | 50–125 |
+| thanksgiving | Food & Drink | 126–199 |
+| thanksgiving | Characters | 200–274 |
+| thanksgiving | Objects | 275–350 |
+| thanksgiving | Traditions | 351–426 |
+| december | Movies | 430–492 |
+| december | Actions | 493–567 |
+| december | Food & Drink | 568–643 |
+| december | Characters | 644–719 |
+| december | Objects | 720–796 |
+| december | Traditions | 797–876 |
+
+Holiday themes replace the classic categories and also offer `All`, computed from the theme's six categories. A word may appear only once within a holiday theme, so `All` has no duplicates.
 
 ### Difficulty Levels (3)
 
@@ -33,29 +55,32 @@ Each category contains three difficulty tiers: `easy`, `medium`, `hard`. Difficu
 
 ### Total Word Count
 
-~1,300+ unique words across all categories and difficulties.
+~2,600 classic words and ~770 holiday words.
 
 ## Exported Functions
 
 | Function | Signature | Returns |
 |----------|-----------|---------|
-| `getCategories` | `() => string[]` | Array of category names |
-| `getCategoryWords` | `(category: string, difficulty: 'easy' \| 'medium' \| 'hard') => string[]` | Words for that category/difficulty, or `[]` if not found |
+| `getCategories` | `(themeId = 'classic') => string[]` | Category names for the theme; holiday themes start with `All` |
+| `getCategoryWords` | `(category: string, difficulty: 'easy' \| 'medium' \| 'hard', themeId = 'classic') => string[]` | Words for that category/difficulty, or `[]` if not found |
 
 ## How to Add Words
 
-1. Find the appropriate category and difficulty section in `wordDatabase.ts`.
+1. Find the appropriate category and difficulty section in `wordDatabase.ts` (classic) or `holidayWords.ts` (holiday).
 2. Add new words as strings to the array. Maintain alphabetical order where practical.
-3. Ensure no duplicates within the same category/difficulty tier.
+3. Ensure no duplicates within the same category/difficulty tier (classic) or the whole theme (holiday).
 4. Use proper casing (title case for proper nouns, standard casing for common nouns).
 5. Escape apostrophes with backslash (e.g., `'A Bug\'s Life'`).
 6. Run `npm test` — the word database tests (`src/__tests__/utils/wordDatabase.test.ts`) validate structure and accessibility.
 
 ## How to Add a New Category
 
-1. Add a new key to the `wordDatabase` object in `wordDatabase.ts` with `easy`, `medium`, and `hard` arrays.
+1. Add a new key to `wordDatabase` in `wordDatabase.ts` or to a theme's object in `holidayWords.ts`, with `easy`, `medium`, and `hard` arrays.
 2. The `WordDatabase` type in `src/types/game.types.ts` uses an index signature (`[category: string]`), so no type changes are needed.
 3. The new category will automatically appear in `getCategories()` and be available in the game setup UI.
+4. Add its marker color to `CATEGORY_COLORS` in `src/components/GamePlay/ActiveRound.tsx`.
+
+A new holiday theme needs its own `WordDatabase` in `holidayWords.ts` and an entry in `themeWords`.
 
 ## Consumers
 

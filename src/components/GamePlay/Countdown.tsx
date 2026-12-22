@@ -49,7 +49,7 @@ export function Countdown() {
         sx={{
           fontFamily: '"Archivo Black", Impact, sans-serif',
           fontSize: 'clamp(8rem, 26vw, 22rem)',
-          color: isStart ? 'var(--ink)' : 'var(--paper)',
+          color: isStart ? 'var(--on-bright)' : 'var(--on-deep)',
           letterSpacing: '-0.04em',
           lineHeight: 1,
           textShadow: '0 6px 0 rgba(0,0,0,0.18)',

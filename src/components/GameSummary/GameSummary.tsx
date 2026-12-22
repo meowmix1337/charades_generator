@@ -1,20 +1,13 @@
 import { Box, Container, Typography, Button, Paper } from '@mui/material';
 import { Trophy } from 'lucide-react';
 import { useGame } from '../../context/GameContext';
+import { useThemeContext } from '../../context/ThemeContext';
 import { ResetButton } from '../common/ResetButton';
-
-const CONFETTI_COLORS = [
-  '#C6FF3D',
-  '#FF2E63',
-  '#FFE600',
-  '#1F3DFF',
-  '#FFB800',
-  '#FF7A1A',
-  '#00C2A8',
-];
 
 export function GameSummary() {
   const { state, dispatch } = useGame();
+  const { gameTheme } = useThemeContext();
+  const confettiColors = [...Object.values(gameTheme.accents), ...gameTheme.extraConfetti];
 
   const sortedTeams = [...state.teams].sort((a, b) => b.score - a.score);
   const maxScore = sortedTeams[0]?.score || 0;
@@ -24,7 +17,7 @@ export function GameSummary() {
   const confetti = Array.from({ length: 36 }, (_, i) => ({
     left: `${(i * 2.83) % 100}%`,
     cx: `${((i % 5) - 2) * 12}px`,
-    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+    color: confettiColors[i % confettiColors.length],
     delay: `${(i * 0.12) % 2.6}s`,
     rot: `${((i * 37) % 90) - 45}deg`,
     w: i % 3 === 0 ? 18 : 12,
@@ -179,7 +172,7 @@ export function GameSummary() {
                     border: isWinner ? '4px solid var(--paper)' : '2px solid var(--paper)',
                     borderTop: stacked ? 0 : undefined,
                     backgroundColor: isWinner ? 'var(--gold)' : 'var(--paper)',
-                    color: 'var(--ink)',
+                    color: isWinner ? 'var(--on-bright)' : 'var(--ink)',
                   }}
                 >
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>

@@ -1,4 +1,6 @@
-import { WordDatabase } from '../types/game.types';
+import { Difficulty, WordDatabase } from '../types/game.types';
+import type { GameThemeId } from '../theme/gameThemes';
+import { decemberWords, thanksgivingWords } from './holidayWords';
 
 export const wordDatabase: WordDatabase = {
   Movies: {
@@ -2639,10 +2641,29 @@ export const wordDatabase: WordDatabase = {
   },
 };
 
-export const getCategories = (): string[] => {
-  return Object.keys(wordDatabase);
+/** Word sets per game theme. Holiday sets replace the classic categories while their theme is active. */
+export const themeWords: Record<GameThemeId, WordDatabase> = {
+  classic: wordDatabase,
+  thanksgiving: thanksgivingWords,
+  december: decemberWords,
 };
 
-export const getCategoryWords = (category: string, difficulty: 'easy' | 'medium' | 'hard'): string[] => {
-  return wordDatabase[category]?.[difficulty] || [];
+/** Offered by holiday themes only; draws from every category in the theme. */
+export const ALL_CATEGORIES = 'All';
+
+export const getCategories = (themeId: GameThemeId = 'classic'): string[] => {
+  const categories = Object.keys(themeWords[themeId]);
+  return themeId === 'classic' ? categories : [ALL_CATEGORIES, ...categories];
+};
+
+export const getCategoryWords = (
+  category: string,
+  difficulty: Difficulty,
+  themeId: GameThemeId = 'classic'
+): string[] => {
+  const words = themeWords[themeId];
+  if (themeId !== 'classic' && category === ALL_CATEGORIES) {
+    return Object.values(words).flatMap((entry) => entry[difficulty]);
+  }
+  return words[category]?.[difficulty] || [];
 };

@@ -28,11 +28,18 @@ function GameRouter() {
 }
 
 function ThemeAwareApp() {
-  const { theme, mode } = useThemeContext();
+  const { theme, mode, gameTheme } = useThemeContext();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', mode);
   }, [mode]);
+
+  // Components read accents from CSS variables; index.css holds the classic defaults
+  useEffect(() => {
+    Object.entries(gameTheme.accents).forEach(([name, color]) => {
+      document.documentElement.style.setProperty(`--${name}`, color);
+    });
+  }, [gameTheme]);
 
   return (
     <ThemeProvider theme={theme}>
