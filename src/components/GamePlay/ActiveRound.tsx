@@ -28,8 +28,9 @@ const CATEGORY_COLORS: Record<string, string> = {
   Objects: '#1F3DFF',
   'Famous People': '#FF7A1A',
   Places: '#00C2A8',
-  Thanksgiving: '#F28C28',
-  'December Holidays': '#9BD7FF',
+  'Food & Drink': '#F28C28',
+  Characters: '#9BD7FF',
+  Traditions: '#C9A6FF',
 };
 
 export function ActiveRound() {

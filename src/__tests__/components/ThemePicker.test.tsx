@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from '../../App';
+import { getCategories } from '../../data/wordDatabase';
 
 const pickTheme = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const primaryColor = () => document.documentElement.style.getPropertyValue('--lime');
@@ -23,7 +24,7 @@ describe('Theme picker', () => {
     vi.mocked(localStorage.getItem).mockReset();
   });
 
-  it('applies colors, selects the matching category, and persists the choice', () => {
+  it('applies colors, selects the default category, and persists the choice', () => {
     render(<App />);
     expect(screen.getByRole('combobox')).toHaveTextContent('Movies');
 
@@ -33,7 +34,7 @@ describe('Theme picker', () => {
       'aria-pressed',
       'true'
     );
-    expect(screen.getByRole('combobox')).toHaveTextContent('December Holidays');
+    expect(screen.getByRole('combobox')).toHaveTextContent('All');
     expect(primaryColor()).toBe('#9BD7FF');
     expect(localStorage.setItem).toHaveBeenCalledWith('charades_game_theme', 'december');
 
@@ -42,12 +43,36 @@ describe('Theme picker', () => {
     expect(primaryColor()).toBe('#C6FF3D');
   });
 
-  it('keeps a manually chosen category when returning to Classic', () => {
+  it('lists only the active theme\'s categories', () => {
+    const listed = () => {
+      fireEvent.mouseDown(screen.getByRole('combobox'));
+      const names = screen.getAllByRole('option').map((option) => option.textContent);
+      fireEvent.click(screen.getByRole('option', { selected: true }));
+      return names;
+    };
     render(<App />);
+    expect(listed()).toContain('Animals');
     pickTheme('Thanksgiving');
-    pickCategory('Animals');
+    expect(listed()).toEqual(getCategories('thanksgiving'));
+    pickCategory('Traditions');
     pickTheme('Classic');
-    expect(screen.getByRole('combobox')).toHaveTextContent('Animals');
+    expect(screen.getByRole('combobox')).toHaveTextContent('Movies');
+    expect(listed()).toEqual(getCategories());
+  });
+
+  it('starts a game with the theme and category chosen', () => {
+    render(<App />);
+    pickTheme('December Holidays');
+    pickCategory('Food & Drink');
+    fireEvent.click(screen.getByRole('button', { name: 'Start Game' }));
+    const saved = vi
+      .mocked(localStorage.setItem)
+      .mock.calls.filter(([key]) => key === 'charades_game_state')
+      .pop();
+    expect(JSON.parse(saved![1]).settings).toMatchObject({
+      themeId: 'december',
+      category: 'Food & Drink',
+    });
   });
 
   it('restores the saved theme', () => {
@@ -55,7 +80,7 @@ describe('Theme picker', () => {
       key === 'charades_game_theme' ? 'thanksgiving' : null
     );
     render(<App />);
-    expect(screen.getByRole('combobox')).toHaveTextContent('Thanksgiving');
+    expect(screen.getByRole('combobox')).toHaveTextContent('All');
     expect(primaryColor()).toBe('#F28C28');
   });
 });

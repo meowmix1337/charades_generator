@@ -43,13 +43,13 @@ export function GameSetup() {
     { id: '1', name: 'Team 1', score: 0 },
     { id: '2', name: 'Team 2', score: 0 },
   ]);
-  const [category, setCategory] = useState(gameTheme.category);
+  const [category, setCategory] = useState(gameTheme.defaultCategory);
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
   const [timerDuration, setTimerDuration] = useState(120);
   const [totalRounds, setTotalRounds] = useState(5);
   const [clearHistoryDialogOpen, setClearHistoryDialogOpen] = useState(false);
 
-  const categories = getCategories();
+  const categories = getCategories(gameTheme.id);
 
   const handleAddTeam = () => {
     if (teams.length < 4) {
@@ -67,11 +67,9 @@ export function GameSetup() {
   };
 
   const handleThemeChange = (next: GameTheme) => {
-    // Classic has no word pack of its own, so it only replaces the outgoing theme's category
-    if (next.id !== 'classic' || category === gameTheme.category) {
-      setCategory(next.category);
-    }
+    if (next.id === gameTheme.id) return;
     setGameTheme(next.id);
+    setCategory(next.defaultCategory);
   };
 
   const handleStartGame = () => {
@@ -79,7 +77,7 @@ export function GameSetup() {
       type: 'START_GAME',
       payload: {
         teams,
-        settings: { category, difficulty, timerDuration },
+        settings: { themeId: gameTheme.id, category, difficulty, timerDuration },
         totalRounds,
       },
     });

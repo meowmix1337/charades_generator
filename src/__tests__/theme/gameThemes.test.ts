@@ -6,8 +6,8 @@ import { getTheme } from '../../theme/theme';
 
 describe('gameThemes', () => {
   describe.each(Object.values(GAME_THEMES))('$id', (gameTheme) => {
-    it('references an existing word category', () => {
-      expect(getCategories()).toContain(gameTheme.category);
+    it('preselects a category it offers', () => {
+      expect(getCategories(gameTheme.id)).toContain(gameTheme.defaultCategory);
     });
 
     it('keeps text on accents readable', () => {

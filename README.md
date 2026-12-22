@@ -5,8 +5,8 @@ A modern, interactive charades game application built with React, TypeScript, an
 ## Features
 
 - **Customizable Teams**: Support for 1-4 teams with custom names
-- **Multiple Categories**: Choose from Movies, Actions, Animals, Objects, Famous People, Places, Thanksgiving, and December Holidays
-- **Themes**: Classic, Thanksgiving, and December Holidays, each with its own colors and word category
+- **Multiple Categories**: Choose from Movies, Actions, Animals, Objects, Famous People, and Places
+- **Themes**: Classic, Thanksgiving, and December Holidays, each with its own colors and word categories
 - **Difficulty Levels**: Easy, Medium, and Hard word complexity
 - **Flexible Timer**: Adjustable countdown from 30 seconds to 5 minutes
 - **Multiple Rounds**: Set up to 20 rounds per game
@@ -79,7 +79,7 @@ When you first open the application, you'll see the **Charades Setup** screen:
 
 - **Theme**:
   - Pick Classic, Thanksgiving, or December Holidays
-  - Changes the colors and selects the matching category; you can still pick a different category
+  - Changes the colors and the list of categories
 
 - **Teams**:
   - Add 1-4 teams using the "Add Team" button
@@ -87,7 +87,8 @@ When you first open the application, you'll see the **Charades Setup** screen:
   - Remove teams using the delete icon (minimum 1 team required)
 
 - **Category**:
-  - Select from: Movies, Actions, Animals, Objects, Famous People, Places, Thanksgiving, or December Holidays
+  - Select from: Movies, Actions, Animals, Objects, Famous People, or Places
+  - Holiday themes offer All, Movies, Actions, Food & Drink, Characters, Objects, or Traditions instead
 
 - **Difficulty**:
   - **Easy**: Simple, common words (e.g., "Frozen", "Running", "Dog")
@@ -193,7 +194,7 @@ charades_generator/
 
 ## Adding More Words
 
-Words are stored in `src/data/wordDatabase.ts`. To add more:
+Words are stored in `src/data/wordDatabase.ts` (holiday words in `src/data/holidayWords.ts`). To add more:
 
 1. Open the file
 2. Find the category you want to expand

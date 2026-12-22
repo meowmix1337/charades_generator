@@ -16,8 +16,8 @@ export interface GameTheme {
   id: GameThemeId;
   label: string;
   decorations: string[];
-  /** Word category selected when the theme is picked. */
-  category: string;
+  /** Category preselected when the theme is picked. */
+  defaultCategory: string;
   accents: AccentPalette;
   /** Confetti colors used in addition to the accents. */
   extraConfetti: string[];
@@ -28,7 +28,7 @@ export const GAME_THEMES: Record<GameThemeId, GameTheme> = {
     id: 'classic',
     label: 'Classic',
     decorations: [],
-    category: 'Movies',
+    defaultCategory: 'Movies',
     accents: {
       lime: '#C6FF3D',
       magenta: '#FF2E63',
@@ -42,7 +42,7 @@ export const GAME_THEMES: Record<GameThemeId, GameTheme> = {
     id: 'thanksgiving',
     label: 'Thanksgiving',
     decorations: ['🦃', '🍂', '🥧'],
-    category: 'Thanksgiving',
+    defaultCategory: 'All',
     accents: {
       lime: '#F28C28',
       magenta: '#C0392B',
@@ -56,7 +56,7 @@ export const GAME_THEMES: Record<GameThemeId, GameTheme> = {
     id: 'december',
     label: 'December Holidays',
     decorations: ['🎄', '🕎', '🕯️', '❄️', '🎆'],
-    category: 'December Holidays',
+    defaultCategory: 'All',
     accents: {
       lime: '#9BD7FF',
       magenta: '#D0213A',

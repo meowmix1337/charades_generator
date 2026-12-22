@@ -37,7 +37,7 @@ Uses React Context + `useReducer` (Redux-like pattern):
 
 - **`src/context/GameContext.tsx`** — Game state provider and reducer. All game logic flows through typed actions dispatched to this reducer.
 - **`src/context/ThemeContext.tsx`** — Light/dark mode with system preference detection, plus the selected game theme.
-- **`src/theme/gameThemes.ts`** — Game themes (Classic, Thanksgiving, December Holidays): label, accent colors, matching word category. To add one, extend `GameThemeId` and `GAME_THEMES`. Text on accent surfaces uses `--on-bright` / `--on-deep`, which do not flip in dark mode.
+- **`src/theme/gameThemes.ts`** — Game themes (Classic, Thanksgiving, December Holidays): label, accent colors, default category. To add one, extend `GameThemeId`, `GAME_THEMES`, and `themeWords` in `src/data/wordDatabase.ts`. Text on accent surfaces uses `--on-bright` / `--on-deep`, which do not flip in dark mode.
 
 Game state shape is defined in `src/types/game.types.ts`. The `GameState.status` field (`setup` | `countdown` | `playing` | `paused` | `round-end` | `game-over`) drives which component renders — see `GameRouter` in `src/App.tsx`.
 
@@ -68,8 +68,9 @@ App.tsx                              # Root: ThemeContext → MUI ThemeProvider 
 
 ### Data
 
-- **`src/data/wordDatabase.ts`** — ~2,900 words across 8 categories (Movies, Actions, Animals, Objects, Famous People, Places, Thanksgiving, December Holidays) and 3 difficulty levels
-- **IMPORTANT:** When modifying `src/data/wordDatabase.ts`, always update `src/data/AGENTS.md` to reflect the changes (e.g., updated word counts, new/removed categories, changed line ranges).
+- **`src/data/wordDatabase.ts`** — ~2,600 classic words across 6 categories (Movies, Actions, Animals, Objects, Famous People, Places) and 3 difficulty levels, plus the per-theme word lookup
+- **`src/data/holidayWords.ts`** — ~770 Thanksgiving and December words, each theme with Movies, Actions, Food & Drink, Characters, Objects, and Traditions
+- **IMPORTANT:** When modifying `src/data/wordDatabase.ts` or `src/data/holidayWords.ts`, always update `src/data/AGENTS.md` to reflect the changes (e.g., updated word counts, new/removed categories, changed line ranges).
 
 ### localStorage Keys
 

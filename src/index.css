@@ -38,8 +38,9 @@
   --cat-objects:       #1F3DFF;
   --cat-famous-people: #FF7A1A;
   --cat-places:        #00C2A8;
-  --cat-thanksgiving:  #F28C28;
-  --cat-december-holidays: #9BD7FF;
+  --cat-food-drink:    #F28C28;
+  --cat-characters:    #9BD7FF;
+  --cat-traditions:    #C9A6FF;
 
   /* Semantic foregrounds */
   --fg-1:          var(--ink);

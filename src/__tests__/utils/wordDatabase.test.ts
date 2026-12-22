@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { wordDatabase, getCategories, getCategoryWords } from '../../data/wordDatabase';
+import { ALL_CATEGORIES, themeWords, wordDatabase, getCategories, getCategoryWords } from '../../data/wordDatabase';
 
 describe('Word Database', () => {
   describe('getCategories', () => {
@@ -11,13 +11,11 @@ describe('Word Database', () => {
       expect(categories).toContain('Objects');
       expect(categories).toContain('Famous People');
       expect(categories).toContain('Places');
-      expect(categories).toContain('Thanksgiving');
-      expect(categories).toContain('December Holidays');
     });
 
-    it('should return exactly 8 categories', () => {
+    it('should return exactly 6 categories', () => {
       const categories = getCategories();
-      expect(categories).toHaveLength(8);
+      expect(categories).toHaveLength(6);
     });
   });
 
@@ -75,6 +73,43 @@ describe('Word Database', () => {
           expect(uniqueWords.size).toBe(words.length);
         });
       });
+    });
+  });
+
+  describe.each(['thanksgiving', 'december'] as const)('%s words', (themeId) => {
+    const difficulties = ['easy', 'medium', 'hard'] as const;
+
+    it('replaces the classic categories', () => {
+      expect(getCategories(themeId)).toEqual([
+        'All',
+        'Movies',
+        'Actions',
+        'Food & Drink',
+        'Characters',
+        'Objects',
+        'Traditions',
+      ]);
+      expect(getCategoryWords('Animals', 'easy', themeId)).toEqual([]);
+      expect(getCategoryWords('Movies', 'easy', themeId)).not.toEqual(
+        getCategoryWords('Movies', 'easy')
+      );
+    });
+
+    it('has at least 12 movies and 20 words in every other category per difficulty', () => {
+      Object.entries(themeWords[themeId]).forEach(([category, words]) => {
+        difficulties.forEach((difficulty) => {
+          expect(words[difficulty].length).toBeGreaterThanOrEqual(category === 'Movies' ? 12 : 20);
+        });
+      });
+    });
+
+    it('combines every category under All without duplicates', () => {
+      const all = difficulties.flatMap((d) => getCategoryWords(ALL_CATEGORIES, d, themeId));
+      const expected = Object.values(themeWords[themeId]).flatMap((entry) =>
+        difficulties.flatMap((d) => entry[d])
+      );
+      expect([...all].sort()).toEqual([...expected].sort());
+      expect(new Set(all).size).toBe(all.length);
     });
   });
 });
