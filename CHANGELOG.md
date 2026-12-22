@@ -18,6 +18,16 @@ All notable changes to this project will be documented in this file.
 
 - `src/theme/gameThemes.ts` defines each theme's label, default category, and accents; `src/data/holidayWords.ts` holds the holiday words; `ThemeContext` exposes `gameTheme` and `setGameTheme`
 
+## [0.0.11] - 2026-12-22
+
+### Fixed
+
+- Resolved `npm audit` advisory GHSA-wp8c-jm64-5g84 / CVE-2026-133245 (parse5 denial of service, high) in test tooling; does not affect the shipped bundle
+
+### Technical
+
+- Added an npm override forcing `parse5` ^8.1.1 (7.3.0 -> 8.1.1) under `jsdom` 25; `entities` follows 6.0.1 -> 9.0.0
+
 ## [0.0.10] - 2026-12-16
 
 ### Fixed
