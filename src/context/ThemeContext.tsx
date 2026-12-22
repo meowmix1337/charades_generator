@@ -1,6 +1,13 @@
 import { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
 import { Theme, PaletteMode } from '@mui/material';
 import { getTheme } from '../theme/theme';
+import {
+  DEFAULT_GAME_THEME,
+  GAME_THEMES,
+  GameTheme,
+  GameThemeId,
+  isGameThemeId,
+} from '../theme/gameThemes';
 
 type ThemePreference = 'light' | 'dark' | 'system';
 
@@ -10,11 +17,14 @@ interface ThemeContextValue {
   userPreference: ThemePreference;
   toggleTheme: () => void;
   setThemeMode: (mode: ThemePreference) => void;
+  gameTheme: GameTheme;
+  setGameTheme: (id: GameThemeId) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const STORAGE_KEY = 'charades_theme_mode';
+const GAME_THEME_STORAGE_KEY = 'charades_game_theme';
 
 const getSystemPreference = (): PaletteMode => {
   if (typeof window !== 'undefined' && window.matchMedia) {
@@ -29,6 +39,12 @@ export function ThemeContextProvider({ children }: { children: ReactNode }) {
     return (saved as ThemePreference) || 'system';
   });
 
+  const [gameThemeId, setGameThemeId] = useState<GameThemeId>(() => {
+    const saved = localStorage.getItem(GAME_THEME_STORAGE_KEY);
+    return isGameThemeId(saved) ? saved : DEFAULT_GAME_THEME;
+  });
+  const gameTheme = GAME_THEMES[gameThemeId];
+
   const mode = useMemo<PaletteMode>(() => {
     if (userPreference === 'system') {
       return getSystemPreference();
@@ -36,7 +52,7 @@ export function ThemeContextProvider({ children }: { children: ReactNode }) {
     return userPreference;
   }, [userPreference]);
 
-  const theme = useMemo(() => getTheme(mode), [mode]);
+  const theme = useMemo(() => getTheme(mode, gameTheme.accents), [mode, gameTheme]);
 
   // Listen for system preference changes when in 'system' mode
   useEffect(() => {
@@ -57,6 +73,10 @@ export function ThemeContextProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEY, userPreference);
   }, [userPreference]);
 
+  useEffect(() => {
+    localStorage.setItem(GAME_THEME_STORAGE_KEY, gameThemeId);
+  }, [gameThemeId]);
+
   const toggleTheme = () => {
     setUserPreference((prev) => {
       // Toggle between light and dark (skip system for simple toggle)
@@ -75,6 +95,8 @@ export function ThemeContextProvider({ children }: { children: ReactNode }) {
     userPreference,
     toggleTheme,
     setThemeMode,
+    gameTheme,
+    setGameTheme: setGameThemeId,
   };
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

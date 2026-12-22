@@ -36,7 +36,8 @@ npm run test:coverage  # Coverage report (text, JSON, HTML)
 Uses React Context + `useReducer` (Redux-like pattern):
 
 - **`src/context/GameContext.tsx`** — Game state provider and reducer. All game logic flows through typed actions dispatched to this reducer.
-- **`src/context/ThemeContext.tsx`** — Light/dark theme with system preference detection.
+- **`src/context/ThemeContext.tsx`** — Light/dark mode with system preference detection, plus the selected game theme.
+- **`src/theme/gameThemes.ts`** — Game themes (Classic, Thanksgiving, December Holidays): label, accent colors, matching word category. To add one, extend `GameThemeId` and `GAME_THEMES`. Text on accent surfaces uses `--on-bright` / `--on-deep`, which do not flip in dark mode.
 
 Game state shape is defined in `src/types/game.types.ts`. The `GameState.status` field (`setup` | `countdown` | `playing` | `paused` | `round-end` | `game-over`) drives which component renders — see `GameRouter` in `src/App.tsx`.
 
@@ -74,6 +75,7 @@ App.tsx                              # Root: ThemeContext → MUI ThemeProvider 
 
 - `charades_game_state` — Persisted game state (JSON)
 - `charades_word_history` — Word history with timestamps (JSON)
+- `charades_game_theme` — Selected game theme (`classic` | `thanksgiving` | `december`)
 - `charades_theme_mode` — Theme preference (`light` | `dark` | `system`)
 
 ## Commit Convention

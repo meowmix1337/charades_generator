@@ -20,15 +20,17 @@ import {
 } from '@mui/material';
 import { Trash2, Plus, History, Play } from 'lucide-react';
 import { useGame } from '../../context/GameContext';
+import { useThemeContext } from '../../context/ThemeContext';
 import { Team, Difficulty } from '../../types/game.types';
 import { getCategories } from '../../data/wordDatabase';
+import { GAME_THEMES, GameTheme } from '../../theme/gameThemes';
 import { clearWordHistory } from '../../utils/wordHistory';
 import { Logo } from '../common/Logo';
 
 const DIFFICULTY_COLORS: Record<Difficulty, { bg: string; fg: string }> = {
-  easy: { bg: 'var(--lime)', fg: 'var(--ink)' },
-  medium: { bg: 'var(--yellow)', fg: 'var(--ink)' },
-  hard: { bg: 'var(--magenta)', fg: 'var(--paper)' },
+  easy: { bg: 'var(--lime)', fg: 'var(--on-bright)' },
+  medium: { bg: 'var(--yellow)', fg: 'var(--on-bright)' },
+  hard: { bg: 'var(--magenta)', fg: 'var(--on-deep)' },
 };
 
 const formatTime = (s: number) =>
@@ -36,11 +38,12 @@ const formatTime = (s: number) =>
 
 export function GameSetup() {
   const { dispatch } = useGame();
+  const { gameTheme, setGameTheme } = useThemeContext();
   const [teams, setTeams] = useState<Team[]>([
     { id: '1', name: 'Team 1', score: 0 },
     { id: '2', name: 'Team 2', score: 0 },
   ]);
-  const [category, setCategory] = useState('Movies');
+  const [category, setCategory] = useState(gameTheme.category);
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
   const [timerDuration, setTimerDuration] = useState(120);
   const [totalRounds, setTotalRounds] = useState(5);
@@ -63,6 +66,14 @@ export function GameSetup() {
     setTeams(teams.map((team) => (team.id === id ? { ...team, name } : team)));
   };
 
+  const handleThemeChange = (next: GameTheme) => {
+    // Classic has no word pack of its own, so it only replaces the outgoing theme's category
+    if (next.id !== 'classic' || category === gameTheme.category) {
+      setCategory(next.category);
+    }
+    setGameTheme(next.id);
+  };
+
   const handleStartGame = () => {
     dispatch({
       type: 'START_GAME',
@@ -83,10 +94,22 @@ export function GameSetup() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 1.5,
           mb: 3,
         }}
       >
         <Logo size="lg" />
+        {gameTheme.decorations.length > 0 && (
+          <Box
+            aria-hidden
+            sx={{ display: 'flex', gap: 1, fontSize: { xs: 20, sm: 32 }, lineHeight: 1 }}
+          >
+            {gameTheme.decorations.map((decoration) => (
+              <span key={decoration}>{decoration}</span>
+            ))}
+          </Box>
+        )}
       </Box>
 
       <Paper sx={{ p: { xs: 3, sm: 4.5 } }}>
@@ -103,6 +126,76 @@ export function GameSetup() {
         <Typography sx={{ color: 'text.secondary', mb: 4 }}>
           Build your roster, pick a category, set the clock. Hit Start when the room is ready.
         </Typography>
+
+        {/* Theme */}
+        <Box sx={{ mb: 4 }}>
+        <Typography
+            id="theme-label"
+          sx={{
+            fontWeight: 700,
+            fontSize: '0.6875rem',
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color: 'text.secondary',
+            mb: 0.75,
+          }}
+        >
+          Theme
+          </Typography>
+          <Box
+            role="group"
+            aria-labelledby="theme-label"
+            sx={{ display: 'flex', border: '2px solid var(--ink)' }}
+          >
+            {Object.values(GAME_THEMES).map((option, i) => {
+              const active = option.id === gameTheme.id;
+              return (
+                <Box
+                  component="button"
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleThemeChange(option)}
+                  sx={{
+                    flex: 1,
+                    minWidth: 0,
+                    padding: '12px 6px',
+                    border: 'none',
+                    borderLeft: i > 0 ? '2px solid var(--ink)' : 'none',
+                    backgroundColor: active ? 'var(--lime)' : 'var(--paper)',
+                    color: active ? 'var(--on-bright)' : 'var(--ink)',
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: { xs: 11, sm: 13 },
+                    cursor: 'pointer',
+                    transition: 'background 120ms ease, color 120ms ease',
+                  }}
+                >
+                  <Box
+                    component="span"
+                    aria-hidden
+                    sx={{
+                      display: 'flex',
+                      width: 'fit-content',
+                      mx: 'auto',
+                      mb: 1,
+                      border: '2px solid',
+                    }}
+                  >
+                    {Object.entries(option.accents).map(([name, color]) => (
+                      <Box
+                        component="span"
+                        key={name}
+                        sx={{ width: { xs: 12, sm: 18 }, height: 12, backgroundColor: color }}
+                      />
+                    ))}
+                  </Box>
+                  {option.label}
+                </Box>
+              );
+            })}
+          </Box>
+        </Box>
 
         {/* Teams */}
         <Box sx={{ mb: 4 }}>
@@ -131,7 +224,7 @@ export function GameSetup() {
                         flexShrink: 0,
                         border: '2px solid var(--ink)',
                         backgroundColor: 'var(--magenta)',
-                        color: 'var(--paper)',
+                        color: 'var(--on-deep)',
                         boxShadow: '3px 3px 0 var(--ink)',
                         width: 44,
                         height: 44,

@@ -6,6 +6,7 @@ A modern, interactive charades game application built with React, TypeScript, an
 
 - **Customizable Teams**: Support for 1-4 teams with custom names
 - **Multiple Categories**: Choose from Movies, Actions, Animals, Objects, Famous People, Places, Thanksgiving, and December Holidays
+- **Themes**: Classic, Thanksgiving, and December Holidays, each with its own colors and word category
 - **Difficulty Levels**: Easy, Medium, and Hard word complexity
 - **Flexible Timer**: Adjustable countdown from 30 seconds to 5 minutes
 - **Multiple Rounds**: Set up to 20 rounds per game
@@ -75,6 +76,10 @@ See [TESTING.md](./TESTING.md) for detailed testing documentation.
 ### 1. Game Setup
 
 When you first open the application, you'll see the **Charades Setup** screen:
+
+- **Theme**:
+  - Pick Classic, Thanksgiving, or December Holidays
+  - Changes the colors and selects the matching category; you can still pick a different category
 
 - **Teams**:
   - Add 1-4 teams using the "Add Team" button
@@ -216,7 +221,7 @@ Potential features for future versions:
 - Multiplayer over network
 - Game history and statistics
 - More categories
-- Themed word packs
+- More seasonal themes
 
 ## License
 

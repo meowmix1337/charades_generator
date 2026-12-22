@@ -1,27 +1,23 @@
 import { createTheme, PaletteMode } from '@mui/material';
 import '../types/theme.types';
+import { AccentPalette, GAME_THEMES } from './gameThemes';
 
-// Brand tokens (mirror src/index.css)
-const TOKENS = {
+// Neutral tokens (mirror src/index.css); accents come from the active game theme
+const NEUTRALS = {
   ink: '#0A0A0B',
   ink2: '#1A1A1D',
   paper: '#FAFAF5',
   paper2: '#F0F0EA',
-  lime: '#C6FF3D',
-  limeDeep: '#9FD61A',
-  magenta: '#FF2E63',
-  magentaDeep: '#D9134A',
-  yellow: '#FFE600',
-  cobalt: '#1F3DFF',
-  cobaltDeep: '#0E25CC',
-  gold: '#FFB800',
-  teal: '#00C2A8',
 } as const;
 
-export const getTheme = (mode: PaletteMode) => {
+export const getTheme = (
+  mode: PaletteMode,
+  accents: AccentPalette = GAME_THEMES.classic.accents
+) => {
+  const TOKENS = { ...NEUTRALS, ...accents };
   const isLight = mode === 'light';
 
-  // Surfaces flip in dark mode but accents remain identical (voltage palette is mode-agnostic)
+  // Surfaces flip in dark mode but accents remain identical (accent palettes are mode-agnostic)
   const fg = isLight ? TOKENS.ink : TOKENS.paper;
   const bg = isLight ? TOKENS.paper : TOKENS.ink;
   const bgPaper = isLight ? TOKENS.paper : TOKENS.ink2;
