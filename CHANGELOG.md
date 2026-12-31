@@ -12,6 +12,16 @@ All notable changes to this project will be documented in this file.
 
 - Updated transitive `ws` 8.23.2 -> 8.23.4
 
+## [0.1.1] - 2026-12-30
+
+### Fixed
+
+- Resolved `npm audit` advisory GHSA-p9q2-3w37-w9wr / CVE-2026-162207 (minimatch denial of service, moderate) in lint tooling; does not affect the shipped bundle
+
+### Technical
+
+- Updated transitive `minimatch` 11.0.13 -> 11.0.31, with `brace-expansion` 5.1.4 -> 5.1.6 and `@isaacs/nonrecursive-glob-match` 1.1.0 -> 1.1.14
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
