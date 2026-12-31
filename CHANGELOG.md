@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] - 2026-12-31
+
+### Fixed
+
+- Resolved `npm audit` advisories GHSA-8862-65x6-997w / CVE-2026-162250 and GHSA-25qv-j4h4-x525 / CVE-2026-162251 (ws denial of service, high) in test tooling; does not affect the shipped bundle
+
+### Technical
+
+- Updated transitive `ws` 8.23.2 -> 8.23.4
+
 ## [0.1.1] - 2026-12-30
 
 ### Fixed
